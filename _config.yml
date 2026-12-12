@@ -2,7 +2,7 @@
 title: "Hanief Utama"
 title_left: "hanief"
 title_right: "utama"
-description: "essays and projects"
+description: "Personal blog and writing by Hanief Utama."
 keywords: "hanief, haniefutama, cahyautama, cahya, utama, blog, personal blog, software engineer, writer, essays, codes"
 url: https://haniefutama.com
 baseurl: null
@@ -47,8 +47,6 @@ twitter_site: "@haniefutama"
 
 plugins:
   - jekyll-sitemap
-  - bourbon
-  - jekyll-paginate
 
 exclude:
   - "gulp"
@@ -68,7 +66,6 @@ exclude:
   - "changelog.md"
   - "script"
   - "vendor"
-  - "thinkspace.gemspec"
   - ".travis.yml"
   - ".gitignore"
   - ".DS_Store"

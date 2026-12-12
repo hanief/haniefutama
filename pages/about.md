@@ -2,22 +2,20 @@
 layout: page
 title: About
 permalink: /about/
-description: "System profile and operating principles"
+description: "About Hanief Utama — software engineer and writer in Indonesia."
 ---
 
-<p class="section-kicker">SYSTEM PROFILE</p>
-<h2>USER PROFILE</h2>
-<span class="ascii-divider">-------------</span>
+I am Hanief Utama, a software engineer based in Indonesia working across systems, product engineering, AI, and growth.
 
-<div class="profile-card">
-  <div class="profile-row"><span class="profile-label">Role</span><span class="profile-value">Software Engineer</span></div>
-  <div class="profile-row"><span class="profile-label">Focus</span><span class="profile-value">Systems, Product, AI, Growth</span></div>
-  <div class="profile-row"><span class="profile-label">Location</span><span class="profile-value">Indonesia</span></div>
-  <div class="profile-row"><span class="profile-label">Status</span><span class="profile-value">Building</span></div>
-</div>
+I build software with an emphasis on clear interfaces, reliable behavior, and measurable outcomes. Outside of shipping code, I write here to sharpen my thinking, document tradeoffs, and keep a long-term record of ideas — in both English and Bahasa Indonesia.
 
-<div style="margin-top: 1.5rem;" class="command-list">
-  <div class="command-item">I build products with a systems mindset: clear interfaces, reliable behavior, and measurable outcomes.</div>
-  <div class="command-item">I write to sharpen thinking, document tradeoffs, and keep a long-term record of ideas.</div>
-  <div class="command-item">My default mode: ship deliberately, iterate fast, and protect technical quality.</div>
-</div>
+If you are curious about what I am currently focused on, see the [now](/now/) page, or browse my software and code on the [projects](/projects/) page.
+
+## Elsewhere
+
+- **Email** — [halo@haniefutama.com](mailto:halo@haniefutama.com)
+- **GitHub** — [github.com/hanief](https://github.com/hanief)
+- **LinkedIn** — [linkedin.com/in/haniefutama](https://linkedin.com/in/haniefutama)
+- **X / Twitter** — [@haniefutama](https://twitter.com/haniefutama)
+- **Instagram** — [@haniefutama](https://www.instagram.com/haniefutama)
+- **RSS** — [Subscribe via feed](/feed.xml)

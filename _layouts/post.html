@@ -2,13 +2,96 @@
 layout: default
 ---
 
-<article class="post container page-shell" itemscope itemtype="http://schema.org/BlogPosting">
+{% assign is_project = false %}
+{% if page.category == 'project' %}
+  {% assign is_project = true %}
+{% endif %}
+
+{% assign words = content | number_of_words %}
+{% assign read_minutes = words | divided_by: 200 %}
+{% if read_minutes < 1 %}
+  {% assign read_minutes = 1 %}
+{% endif %}
+
+<article class="container post-article" itemscope itemtype="http://schema.org/BlogPosting">
+  <nav class="post-back" aria-label="Back">
+    {% if is_project %}
+      <a class="back-link" href="{{ '/projects/' | relative_url }}">← Projects</a>
+    {% else %}
+      <a class="back-link" href="{{ '/' | relative_url }}">← Writing</a>
+    {% endif %}
+  </nav>
+
   <header class="post-header">
-    <p class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%A, %-d %B %Y" }}</time>{% if page.author %} ·
-      <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">{{ page.author }}</span></span>{% endif %}
-    </p>
     <h1 class="post-title" itemprop="name headline">{{ page.title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+        {{ page.date | date: "%B %-d, %Y" }}
+      </time>
+      {% unless is_project %}
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>{{ read_minutes }} min read</span>
+      {% endunless %}
+      {% if page.lang == 'id' %}
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>Bahasa Indonesia</span>
+      {% endif %}
+    </div>
+
+    {% if is_project and page.link %}
+      <div class="post-project-bar">
+        {% assign link_label = page.link | remove: 'https://' | remove: 'http://' | remove: 'www.' %}
+        {% assign last_char = link_label | slice: -1, 1 %}
+        {% if last_char == '/' %}
+          {% assign link_len = link_label | size | minus: 1 %}
+          {% assign link_label = link_label | slice: 0, link_len %}
+        {% endif %}
+        <a class="project-external-pill" href="{{ page.link }}" target="_blank" rel="noopener noreferrer">
+          <span>{{ link_label }}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    {% endif %}
   </header>
-  <div class="post-content" itemprop="articleBody">{{ content }}</div>
+
+  <div class="prose post-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  {% unless is_project %}
+    {% assign essays = site.posts | where: 'category', 'essay' %}
+    {% assign prev_essay = nil %}
+    {% assign next_essay = nil %}
+    {% for item in essays %}
+      {% if item.url == page.url %}
+        {% assign prev_index = forloop.index0 | plus: 1 %}
+        {% assign next_index = forloop.index0 | minus: 1 %}
+        {% if next_index >= 0 %}
+          {% assign next_essay = essays[next_index] %}
+        {% endif %}
+        {% if prev_index < essays.size %}
+          {% assign prev_essay = essays[prev_index] %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+
+    {% if prev_essay or next_essay %}
+      <nav class="post-pager" aria-label="More writing">
+        {% if prev_essay %}
+          <a class="pager-link pager-prev" href="{{ prev_essay.url | relative_url }}">
+            <span class="pager-label">Older</span>
+            <span class="pager-title">{{ prev_essay.title }}</span>
+          </a>
+        {% else %}
+          <span></span>
+        {% endif %}
+        {% if next_essay %}
+          <a class="pager-link pager-next" href="{{ next_essay.url | relative_url }}">
+            <span class="pager-label">Newer</span>
+            <span class="pager-title">{{ next_essay.title }}</span>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% endunless %}
 </article>
