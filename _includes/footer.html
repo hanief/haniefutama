@@ -1,5 +1,10 @@
-<footer class="footer-terminal">
-  <div class="container">
-    <p class="footer-meta">© {{ 'now' | date: '%Y' }} Hanief Utama. Built with Jekyll with the help of Claude Code and OpenAI Codex.</p>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-copy">© {{ 'now' | date: '%Y' }} {{ site.author.name }}</p>
+    <ul class="footer-links">
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+      <li><a href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+    </ul>
   </div>
 </footer>

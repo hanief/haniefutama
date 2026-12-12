@@ -1,53 +1,63 @@
-<nav class="container command-strip" aria-label="Command Navigation">
+{% assign is_writing = false %}
+{% if page.url == '/' or page.url contains '/writing' or page.url contains '/essays' or page.category == 'essay' %}
+  {% assign is_writing = true %}
+{% endif %}
+
+{% assign is_projects = false %}
+{% if page.url contains '/projects' or page.category == 'project' %}
+  {% assign is_projects = true %}
+{% endif %}
+
+{% assign is_about = false %}
+{% if page.url contains '/about' or page.url contains '/now' or page.url contains '/contact' %}
+  {% assign is_about = true %}
+{% endif %}
+
+<nav class="site-nav" aria-label="Primary">
+  <ul class="nav-list">
+    <li>
+      <a
+        class="nav-link{% if is_writing %} is-active{% endif %}"
+        href="{{ '/' | relative_url }}"
+        {% if is_writing %}aria-current="page"{% endif %}
+      >Writing</a>
+    </li>
+    <li>
+      <a
+        class="nav-link{% if is_projects %} is-active{% endif %}"
+        href="{{ '/projects/' | relative_url }}"
+        {% if is_projects %}aria-current="page"{% endif %}
+      >Projects</a>
+    </li>
+    <li>
+      <a
+        class="nav-link{% if is_about %} is-active{% endif %}"
+        href="{{ '/about/' | relative_url }}"
+        {% if is_about %}aria-current="page"{% endif %}
+      >About</a>
+    </li>
+  </ul>
+
   <button
-    class="menu-toggle"
-    id="menuToggle"
+    class="theme-toggle"
+    id="themeToggle"
     type="button"
-    aria-expanded="false"
-    aria-controls="commandPanel"
+    aria-label="Toggle color theme"
+    title="Toggle light and dark mode"
   >
-    Menu
+    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2"></path>
+      <path d="M12 20v2"></path>
+      <path d="m4.93 4.93 1.41 1.41"></path>
+      <path d="m17.66 17.66 1.41 1.41"></path>
+      <path d="M2 12h2"></path>
+      <path d="M20 12h2"></path>
+      <path d="m6.34 17.66-1.41 1.41"></path>
+      <path d="m19.07 4.93-1.41 1.41"></path>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </svg>
   </button>
-  <div class="nav-panel" id="commandPanel">
-    <div class="command-links">
-      <a
-        class="command-link {% if page.url == '/' %}is-active{% endif %}"
-        href="{{ '/' | prepend: site.baseurl }}"
-        ><kbd class="nav-fkey">F1</kbd>home</a
-      >
-      <a
-        class="command-link {% if page.url contains '/about' %}is-active{% endif %}"
-        href="{{ '/about/' | prepend: site.baseurl }}"
-        ><kbd class="nav-fkey">F2</kbd>about</a
-      >
-      <a
-        class="command-link {% if page.url contains '/projects' %}is-active{% endif %}"
-        href="{{ '/projects/' | prepend: site.baseurl }}"
-        ><kbd class="nav-fkey">F3</kbd>projects</a
-      >
-      <a
-        class="command-link {% if page.url contains '/writing' or page.url contains '/essays' %}is-active{% endif %}"
-        href="{{ '/writing/' | prepend: site.baseurl }}"
-        ><kbd class="nav-fkey">F4</kbd>writing</a
-      >
-      <a
-        class="command-link {% if page.url contains '/now' %}is-active{% endif %}"
-        href="{{ '/now/' | prepend: site.baseurl }}"
-        ><kbd class="nav-fkey">F5</kbd>now</a
-      >
-      <a
-        class="command-link {% if page.url contains '/contact' %}is-active{% endif %}"
-        href="{{ '/contact/' | prepend: site.baseurl }}"
-        ><kbd class="nav-fkey">F6</kbd>contact</a
-      >
-    </div>
-    <div class="system-indicators">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span>ONLINE</span>
-      <span id="localTime">--:--:--</span>
-      <button class="theme-toggle" id="themeToggle" type="button">
-        CRT MODE
-      </button>
-    </div>
-  </div>
 </nav>

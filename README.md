@@ -1,5 +1,16 @@
-# My Personal Blog
+# Hanief Utama
 
-This is my personal blog. This blog is about my personal stories and opinions.
+Personal blog and writing showcase built with Jekyll.
 
-The theme is [Thinkspace](http://heiswayi.github.io/thinkspace/).
+## Local Development
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+## Security & Build Check
+
+```bash
+./script/cibuild.sh
+```

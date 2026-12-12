@@ -2,12 +2,9 @@
 layout: page
 title: Contact
 permalink: /contact/
-description: "Contact and communication channels"
+description: "How to get in touch with Hanief Utama."
 ---
 
-<p class="section-kicker">COMMS CHANNEL</p>
-<h2>OPEN CONNECTIONS</h2>
+The best way to reach me is by email at [halo@haniefutama.com](mailto:halo@haniefutama.com).
 
-<div class="command-list">
-  <div class="command-item">&gt; Email: <a href="mailto:halo@haniefutama.com">halo@haniefutama.com</a></div>
-</div>
+You can also find me on [GitHub](https://github.com/hanief), [LinkedIn](https://linkedin.com/in/haniefutama), or [X / Twitter](https://twitter.com/haniefutama).

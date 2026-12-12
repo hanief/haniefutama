@@ -1,3 +1,6 @@
-<header class="site-header" id="siteHeader">
-  {% include nav.html %}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    {% include nav.html %}
+  </div>
 </header>
